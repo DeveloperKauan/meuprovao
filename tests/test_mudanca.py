@@ -20,6 +20,11 @@ class Mudanca(unittest.TestCase):
                 self.assertEqual(r.location, "https://mp-dois.onrender.com" + destino)
                 self.assertNotIn("X-Robots-Tag", r.headers)
 
+    def test_dominio_publicado_nesta_conta(self):
+        self.base = "https://meuprovao.onrender.com"
+        self.test_links_fechados_sem_parametros()
+        self.assertIn("Allow: /", self.c.get("/robots.txt", base_url=self.base).text)
+
     def test_nao_interfere(self):
         self.assertEqual(self.c.post("/", base_url=self.base).text, "antiga")
         for site in ("http://localhost", "https://mp-dois.onrender.com", self.base + ".invalid"):
