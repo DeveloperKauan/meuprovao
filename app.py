@@ -6,7 +6,10 @@ import os # Para variáveis de ambiente
 from supabase import create_client, Client # Importações do Supabase
 # from unidecode import unidecode # Descomente se for usar para remover acentos
 
+from mudanca import configurar
+
 app = Flask(__name__)
+configurar(app)
 CORS(app, origins=[
     "https://provao.onrender.com",
     "https://lightskyblue-grouse-667245.hostingersite.com",
