@@ -2,7 +2,7 @@
 from flask import Response, redirect, request
 
 DESTINO = "https://mp-dois.onrender.com"
-DOMINIO_ANTIGO = "provao.onrender.com"
+DOMINIOS_ANTIGOS = {"provao.onrender.com", "meuprovao.onrender.com"}
 PAGINAS = {
     "/": "/",
     "/links": "/monitoria#contatos",
@@ -14,7 +14,7 @@ PAGINAS = {
 def configurar(app):
     @app.before_request
     def mudou_de_endereco():
-        if request.method not in ("GET", "HEAD") or request.host.lower().split(":")[0] != DOMINIO_ANTIGO:
+        if request.method not in ("GET", "HEAD") or request.host.lower().split(":")[0] not in DOMINIOS_ANTIGOS:
             return None
         # Deixe os buscadores lerem o 301. Não propague filtros nem dados do formulário.
         if request.path == "/robots.txt":
